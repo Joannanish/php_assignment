@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz App</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#0f1724;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+.box{background:#111827;padding:20px;border-radius:12px;width:340px;text-align:center}
+button{margin:6px 0;padding:8px;width:100%;border:none;border-radius:8px;background:#2563eb;color:#fff;cursor:pointer}
+.option{background:#1f2937}
+.option.sel{border:2px solid #06b6d4}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>Quiz Application</h2>
+  <p id="q">Loading...</p>
+  <div id="opts"></div>
+  <button id="next">Next</button>
+  <p id="score">Score: 0</p>
+</div>
+<script>
+const qs=[{q:'Which language runs in a browser?',c:['Python','C++','JavaScript','Java'],a:2},{q:'What does CSS stand for?',c:['Colorful Style Sheet','Cascading Style Sheets','Computer Style System','Creative Sheet'],a:1},{q:'HTML tag for paragraph?',c:['<text>','<p>','<para>','<pg>'],a:1}]
+let i=0,s=0,sel=null
+function show(){
+  const Q=qs[i];q.textContent=Q.q;opts.innerHTML=''
+  Q.c.forEach((x,j)=>{const b=document.createElement('button');b.textContent=x;b.className='option';b.onclick=()=>{sel=j;[...opts.children].forEach(o=>o.classList.remove('sel'));b.classList.add('sel')};opts.appendChild(b)})
+}
+next.onclick=()=>{
+  if(sel==null)return
+  if(sel===qs[i].a)s++
+  i++
+  if(i>=qs.length){q.textContent='Quiz complete!';opts.innerHTML='';next.style.display='none'}
+  score.textContent='Score: '+s
+  sel=null
+  if(i<qs.length)show()
+}
+show()
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simple Calculator</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#0f1724;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+.calculator{background:#111827;padding:20px;border-radius:12px;width:280px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+.display{background:#0b1220;padding:10px;border-radius:8px;margin-bottom:10px;text-align:right;font-size:24px;min-height:40px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.key{padding:14px;text-align:center;border-radius:8px;background:#1f2937;cursor:pointer;user-select:none}
+.key.op{background:#2563eb}
+.key.eq{grid-column:span4;background:#16a34a}
+</style>
+</head>
+<body>
+<div class="calculator">
+  <div class="display" id="disp">0</div>
+  <div class="keys" id="keys">
+    <div class="key">7</div><div class="key">8</div><div class="key">9</div><div class="key op">/</div>
+    <div class="key">4</div><div class="key">5</div><div class="key">6</div><div class="key op">*</div>
+    <div class="key">1</div><div class="key">2</div><div class="key">3</div><div class="key op">-</div>
+    <div class="key">0</div><div class="key">.</div><div class="key" id="clear">C</div><div class="key op">+</div>
+    <div class="key eq" id="equals">=</div>
+  </div>
+</div>
+<script>
+let expr='',disp=document.getElementById('disp')
+function update(){disp.textContent=expr||'0'}
+document.getElementById('keys').addEventListener('click',e=>{
+  const v=e.target.textContent
+  if(!v) return
+  if(v==='C'){expr='';update();return}
+  if(v==='='){try{expr=String(Function('return '+expr)())}catch{expr='Err'};update();return}
+  expr+=v;update()
+})
+</script>
+</body>
+</html>

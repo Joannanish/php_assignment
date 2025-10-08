@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number Guessing Game</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#0f1724;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+.box{background:#111827;padding:20px;border-radius:12px;width:320px;text-align:center}
+input,button{margin:8px;padding:8px;border:none;border-radius:8px}
+button{background:#2563eb;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>Guess the Number (1–100)</h2>
+  <input type="number" id="guess" placeholder="Enter number">
+  <button id="try">Guess</button>
+  <button id="new">New Game</button>
+  <p id="msg">Good luck!</p>
+</div>
+<script>
+let target,tries
+function reset(){target=Math.floor(Math.random()*100)+1;tries=8;msg.textContent='Guess a number!';guess.value=''}
+const guess=document.getElementById('guess'),msg=document.getElementById('msg')
+reset()
+document.getElementById('try').onclick=()=>{
+  const val=+guess.value
+  if(!val)return msg.textContent='Enter a number!'
+  if(--tries<0)return msg.textContent=`No tries left. It was ${target}.`
+  if(val===target)msg.textContent=`Correct! It was ${target}`;else msg.textContent=val<target?'Too low':'Too high'
+}
+document.getElementById('new').onclick=reset
+</script>
+</body>
+</html>
